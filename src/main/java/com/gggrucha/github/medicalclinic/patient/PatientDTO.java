@@ -1,4 +1,4 @@
-package com.mojanazwa.github.medicalclinic.patient;
+package com.gggrucha.github.medicalclinic.patient;
 
 import java.time.LocalDate;
 

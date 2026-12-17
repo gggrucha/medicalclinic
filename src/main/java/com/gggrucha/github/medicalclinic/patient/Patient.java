@@ -1,4 +1,4 @@
-package com.mojanazwa.github.medicalclinic.patient;
+package com.gggrucha.github.medicalclinic.patient;
 
 import lombok.*;
 import org.springframework.stereotype.Component;

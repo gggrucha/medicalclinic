@@ -1,4 +1,4 @@
-package com.mojanazwa.github.medicalclinic.patient;
+package com.gggrucha.github.medicalclinic.patient;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -46,9 +46,14 @@ public class PatientRepository {
 //        }
     }
 
-    boolean repoContainsPatientWithGivenEmail(String email){
+    boolean containsPatientWithGivenEmail(String email){
         return patients.stream()
                 .anyMatch(patient -> patient.getEmail().equals(email));
+    }
+
+    public void updatePassword(String email, String password) {
+        //todo ostateczna walidacja czy wszystko ok
+
     }
 
     //todo updatepatient

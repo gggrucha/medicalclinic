@@ -1,4 +1,4 @@
-package com.mojanazwa.github.medicalclinic;
+package com.gggrucha.github.medicalclinic;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

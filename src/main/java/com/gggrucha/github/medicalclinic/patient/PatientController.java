@@ -1,4 +1,4 @@
-package com.mojanazwa.github.medicalclinic.patient;
+package com.gggrucha.github.medicalclinic.patient;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -48,4 +48,9 @@ public class PatientController {
         return updatedPatient;
     }
 
+    @PatchMapping("/{email}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void updatePassword(@PathVariable String email, @RequestBody ChangePasswordCommand command) { //todo zastanowić się nad tym czy void w tej sytuacji jest ok
+        patientService.updatePassword(email, command.password());
+    }
 }

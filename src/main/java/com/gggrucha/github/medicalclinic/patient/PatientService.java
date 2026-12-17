@@ -1,9 +1,8 @@
-package com.mojanazwa.github.medicalclinic.patient;
+package com.gggrucha.github.medicalclinic.patient;
 
-import com.mojanazwa.github.medicalclinic.patient.exceptions.NoPatientFoundException;
-import com.mojanazwa.github.medicalclinic.patient.exceptions.PatientAlreadyInDatabaseException;
+import com.gggrucha.github.medicalclinic.patient.exceptions.NoPatientFoundException;
+import com.gggrucha.github.medicalclinic.patient.exceptions.PatientAlreadyInDatabaseException;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -27,7 +26,7 @@ public class PatientService {
 
     public Patient addPatient(Patient patient) {
         //todo szczegółowa walidacja danych
-        if (!patientRepository.repoContainsPatientWithGivenEmail(patient.getEmail())){
+        if (!patientRepository.containsPatientWithGivenEmail(patient.getEmail())){
             return patientRepository.addPatient(patient);
         }
         else {
@@ -37,7 +36,7 @@ public class PatientService {
     }
 
     public void deletePatientByEmail(String email) throws Exception { //todo obsługa błędu lepsza musi być
-        if(patientRepository.repoContainsPatientWithGivenEmail(email)){
+        if(patientRepository.containsPatientWithGivenEmail(email)){
             patientRepository.deletePatientByEmail(email);
         }
         else {
@@ -49,14 +48,27 @@ public class PatientService {
         //todo implementacja tej metody w której będzie komunikacja do patientRepository;
         //opcja 1: skasowanie obecnego użytkownika, i zastąpienie go nowym, który posiada zmienione (wybrałem)
         //opcja 2: wyciągnięcie obiektu i działanie na obiekcie
-        if (patientRepository.repoContainsPatientWithGivenEmail(email)){ //skąd wiemy czy updated będzie miał taki sam mail jak miał? na kiedyś
+        if (patientRepository.containsPatientWithGivenEmail(email)){ //skąd wiemy czy updated będzie miał taki sam mail jak miał? na kiedyś
             patientRepository.deletePatientByEmail(updatedPatient.getEmail());
-            patientRepository.addPatient(updatedPatient);
+            patientRepository.addPatient(updatedPatient); //todo !!!!! kasowanie i dodawanie nie jest ok!!!!!
         }
         else {
             throw new NoPatientFoundException("Patient with email: "+email+"that you are trying to update does not exists");
         }
 //        Patient currentPatient = patientRepository.findByEmail(updatedPatient.getEmail()).get(); //obsługa bledu po stronie repo
 
+    }
+
+    public void updatePassword(String email, String password) {
+        //todo walidacja
+        if (patientRepository.containsPatientWithGivenEmail(email)) {
+            Optional<Patient> patientOpt = patientRepository.findByEmail(email); //konkretny obiekt pacjenta, któremu zmieniam hasło
+            if(patientOpt.isPresent()){
+                Patient patient = patientOpt.get();
+                patient.setPassword(password);
+            }
+
+        }
+//        patientRepository.updatePassword(email, password);
     }
 }

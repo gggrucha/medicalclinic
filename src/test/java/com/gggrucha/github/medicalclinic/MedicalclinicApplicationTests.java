@@ -1,4 +1,4 @@
-package com.mojanazwa.github.medicalclinic;
+package com.gggrucha.github.medicalclinic;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
