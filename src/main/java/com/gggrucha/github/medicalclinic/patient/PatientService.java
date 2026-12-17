@@ -20,7 +20,7 @@ public class PatientService {
                 .orElseThrow(() -> new NoPatientFoundException("Patient with given email" + email + " not found"));
     }
 
-    public Set<Patient> findAllPatients(){ //todo findAllPatients
+    public Set<Patient> findAllPatients(){
         return patientRepository.findAllPatients();
     }
 
@@ -44,19 +44,20 @@ public class PatientService {
         }
     }
 
-    public void updatePatient(String email, Patient updatedPatient) throws Exception { //todo nie void
-        //todo implementacja tej metody w której będzie komunikacja do patientRepository;
-        //opcja 1: skasowanie obecnego użytkownika, i zastąpienie go nowym, który posiada zmienione (wybrałem)
-        //opcja 2: wyciągnięcie obiektu i działanie na obiekcie
-        if (patientRepository.containsPatientWithGivenEmail(email)){ //skąd wiemy czy updated będzie miał taki sam mail jak miał? na kiedyś
-            patientRepository.deletePatientByEmail(updatedPatient.getEmail());
-            patientRepository.addPatient(updatedPatient); //todo !!!!! kasowanie i dodawanie nie jest ok!!!!!
-        }
-        else {
-            throw new NoPatientFoundException("Patient with email: "+email+"that you are trying to update does not exists");
-        }
-//        Patient currentPatient = patientRepository.findByEmail(updatedPatient.getEmail()).get(); //obsługa bledu po stronie repo
-
+    public void updatePatient(String email, Patient updatedPatient) throws NoPatientFoundException { //todo nie void
+        Optional<Patient> patientOptional = patientRepository.findByEmail(email);
+        patientOptional.ifPresentOrElse(
+                patient -> {
+                    patient.setEmail(updatedPatient.getEmail());
+                    patient.setPassword(updatedPatient.getPassword());
+                    patient.setIdCardNo(updatedPatient.getIdCardNo());
+                    patient.setFirstName(updatedPatient.getFirstName());
+                    patient.setLastName(updatedPatient.getLastName());
+                    patient.setPhoneNumber(updatedPatient.getPhoneNumber());
+                    patient.setBirthday(updatedPatient.getBirthday());
+                },
+                () -> {throw new NoPatientFoundException("There is no patient with email: "+email+" to delete!");}
+        );
     }
 
     public void updatePassword(String email, String password) {
@@ -67,8 +68,7 @@ public class PatientService {
                 Patient patient = patientOpt.get();
                 patient.setPassword(password);
             }
-
+            //todo else?
         }
-//        patientRepository.updatePassword(email, password);
     }
 }
