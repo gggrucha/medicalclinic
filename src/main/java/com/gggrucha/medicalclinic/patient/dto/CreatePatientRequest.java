@@ -1,8 +1,8 @@
-package com.gggrucha.github.medicalclinic.patient;
+package com.gggrucha.medicalclinic.patient.dto;
 
 import java.time.LocalDate;
 
-public record PatientDTO(
+public record CreatePatientRequest (
         String email,
         String password,
         String idCardNo,
@@ -10,4 +10,9 @@ public record PatientDTO(
         String lastName,
         String phoneNumber,
         LocalDate birthday
-) { }
+) {
+    public boolean dataIsOk(){
+        //todo implementacja
+        return true;
+    }
+}

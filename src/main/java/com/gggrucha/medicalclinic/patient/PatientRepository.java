@@ -1,6 +1,6 @@
-package com.gggrucha.github.medicalclinic.patient;
+package com.gggrucha.medicalclinic.patient;
 
-import com.gggrucha.github.medicalclinic.patient.exceptions.NoPatientFoundException;
+import com.gggrucha.medicalclinic.patient.exceptions.NoPatientFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -13,13 +13,13 @@ import static java.util.Objects.nonNull;
 public class PatientRepository {
     private final Set<Patient> patients = new HashSet<>();
 
-    public Optional<Patient> findByEmail(String email){
+    public Optional<Patient> findByEmail(String email) {
         return patients.stream()
                 .filter(patient -> nonNull(email) && email.equals(patient.getEmail()))
                 .findAny();
     }
 
-    public Set<Patient> findAllPatients(){
+    public Set<Patient> findAllPatients() {
         return Set.copyOf(patients);
     }
 
@@ -29,17 +29,16 @@ public class PatientRepository {
         return patient;
     }
 
-    public void deletePatientByEmail(String email) {
-        // todo Pytanie: skąd spring wie jaki kod http zwrócić?
-        // todo rozkmina, czy repozytorium musi na tym etapie sprawdzać, czy pacjent istnieje, czy robi to wcześniej serwis
-        Optional<Patient> optionalPatient = findByEmail(email);
-        optionalPatient.ifPresentOrElse(
-                patients::remove,
-                () -> {throw new NoPatientFoundException("There is no patient with email: "+email+" to delete!");}
+    public Patient deletePatientByEmail(String email) {
+        Patient patient = findByEmail(email).orElseThrow(
+                () -> new NoPatientFoundException("There is no patient with email: "+email+" to delete!")
         );
+        patients.remove(patient); //boolean wasDeleted =
+
+        return patient;
     }
 
-    boolean containsPatientWithGivenEmail(String email){
+    boolean containsPatientWithGivenEmail(String email) {
         return patients.stream()
                 .anyMatch(patient -> patient.getEmail().equals(email));
     }
