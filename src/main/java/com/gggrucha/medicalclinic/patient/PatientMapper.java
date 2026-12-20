@@ -23,13 +23,6 @@ public class PatientMapper {
         );
     }
 
-//    // UpdatePatientRequest --> Patient
-//    public static Patient toPatient(UpdatePatientRequest updatedPatient) {
-//        if (updatedPatient.email() == null) {
-//            //todo to nie moze tutaj tego robic
-//        }
-//    }
-
     //Patient --> PatientDTO
     public static PatientDTO toPatientDTO(Patient patient) {
         return new PatientDTO(

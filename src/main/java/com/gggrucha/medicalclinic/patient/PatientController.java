@@ -1,6 +1,6 @@
 package com.gggrucha.medicalclinic.patient;
 
-import com.gggrucha.github.medicalclinic.patient.dto.*;
+import com.gggrucha.medicalclinic.patient.dto.*;
 import com.gggrucha.medicalclinic.patient.dto.ChangePasswordCommand;
 import com.gggrucha.medicalclinic.patient.dto.CreatePatientRequest;
 import com.gggrucha.medicalclinic.patient.dto.PatientDTO;
@@ -24,21 +24,19 @@ public class PatientController {
     }
 
     @GetMapping
-    Set<Patient> findAllPatients() {
+    Set<PatientDTO> findAllPatients() {
         return patientService.findAllPatients();
     }
 
     @PostMapping //post
     @ResponseStatus(HttpStatus.CREATED)
-    PatientDTO addPatient(@RequestBody CreatePatientRequest patientRequest) { //todo czy zwracanie czegoś co ma w nazwie request jest ok?
-        //todo wstępna walidacja danych
-//        patientService.addPatient(patientRequest);
+    PatientDTO addPatient(@RequestBody CreatePatientRequest patientRequest) {
         return patientService.addPatient(patientRequest);
     }
 
     @DeleteMapping("/{email}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    Patient deletePatient(@PathVariable String email) throws Exception { //todo ROZKMINA: czy to może być void?
+    Patient deletePatient(@PathVariable String email){ //todo ROZKMINA: czy to może być void?
         return patientService.deletePatientByEmail(email);
     } //todo exception handling
 

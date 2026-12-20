@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
@@ -27,8 +28,12 @@ public class PatientService {
                 .toDto();
     }
 
-    public Set<Patient> findAllPatients() {
-        return patientRepository.findAllPatients();
+    public Set<PatientDTO> findAllPatients() {
+        return patientRepository
+                .findAllPatients()
+                .stream()
+                .map(Patient::toDto)
+                .collect(Collectors.toSet());
     }
 
     public PatientDTO addPatient(CreatePatientRequest patientRequest) {

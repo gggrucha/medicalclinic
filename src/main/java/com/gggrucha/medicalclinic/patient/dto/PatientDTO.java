@@ -10,7 +10,3 @@ public record PatientDTO(
         String phoneNumber,
         LocalDate birthday
 ) { }
-
-
-//todo ta klasa nie jest potrzebna. Nic jej nie używa, w przyszłości zniknie
-//a moze jednak ejst potrzebna? bo teraz kazdy zwraca swoje dto gdzie wiekszosc z nich ma to samo
