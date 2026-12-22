@@ -12,12 +12,7 @@ public record CreatePatientRequest (
         LocalDate birthday
 ) {
     public boolean dataIsOk(){
-        if (
-                email() != null && password() != null && idCardNo() != null
-                && firstName() != null && lastName() != null && phoneNumber() != null && birthday() !=null
-        ) {
-            return true;
-        }
-        return false;
+        return email() != null && password() != null && idCardNo() != null
+                && firstName() != null && lastName() != null && phoneNumber() != null && birthday() != null;
     }
 }

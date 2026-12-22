@@ -2,13 +2,11 @@ package com.gggrucha.medicalclinic.patient;
 
 import com.gggrucha.medicalclinic.patient.dto.CreatePatientRequest;
 import com.gggrucha.medicalclinic.patient.dto.PatientDTO;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
-public class PatientMapper {
-    //klasa, która będzie posiadała metody statyczne (nie trzeba tworzyć obiektu)
-    //jej celem jest tylko i wyłącznie zmiana DTO <---> Entity
-
-
-    //todo z racji że jest domena bogata to stopniowo będę się pozbywać tych metod i przenosic do klas
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class PatientMapper {
 
     // CreatePatientRequest --> Patient
     public static Patient toPatient(CreatePatientRequest patientRequest) {
@@ -34,6 +32,4 @@ public class PatientMapper {
                 patient.getBirthday()
         );
     }
-
-    //todo to samo tylko w drugą stronę
 }

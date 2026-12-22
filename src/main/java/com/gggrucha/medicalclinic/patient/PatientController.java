@@ -8,54 +8,45 @@ import com.gggrucha.medicalclinic.patient.dto.UpdatePatientRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.Set;
 
-@RestController //kontroler, który przestrzega zasad rest
-@RequestMapping("/patients") //ścieżka dla wszystkich endpointów
-@RequiredArgsConstructor //tylko dla pól final
+@RestController
+@RequestMapping("/patients")
+@RequiredArgsConstructor
 public class PatientController {
 
     private final PatientService patientService;
 
     @GetMapping("/{email}")
-    PatientDTO findByEmail(@PathVariable String email) {
+    public PatientDTO findByEmail(@PathVariable String email) {
         return patientService.findByEmail(email);
     }
 
     @GetMapping
-    Set<PatientDTO> findAllPatients() {
+    public Set<PatientDTO> findAllPatients() {
         return patientService.findAllPatients();
     }
 
-    @PostMapping //post
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    PatientDTO addPatient(@RequestBody CreatePatientRequest patientRequest) {
+    public PatientDTO addPatient(@RequestBody CreatePatientRequest patientRequest) {
         return patientService.addPatient(patientRequest);
     }
 
     @DeleteMapping("/{email}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    Patient deletePatient(@PathVariable String email){ //todo ROZKMINA: czy to może być void?
+    public PatientDTO deletePatient(@PathVariable String email) {
         return patientService.deletePatientByEmail(email);
-    } //todo exception handling
+    }
 
-    @PutMapping("/{email}") //wybrałem put, ponieważ jest idempotentny, w przeciwieństwie do patch
-    //todo STATUS!!!!!
-    PatientDTO updatePatient(@PathVariable String email, @RequestBody UpdatePatientRequest updatedPatient) { //todo będzie kiedyś sprawdzanie czy poprawne w @RequestBody -> czy wszystkie dane znajdują się w body żądania http
-//        System.out.println(updatedPatient);
-//        System.out.println(updatedPatient.email() + updatedPatient.firstName());
-        try {
-            return patientService.updatePatient(email, updatedPatient);
-        } catch (Exception e) {
-            throw new RuntimeException(e); //todo zerknąć na tą obsługę błędu
-        }
-//        return updatedPatient;
+    @PutMapping("/{email}")
+    @ResponseStatus(HttpStatus.CREATED)
+    public PatientDTO updatePatient(@PathVariable String email, @RequestBody UpdatePatientRequest updatedPatient) {
+        return patientService.updatePatient(email, updatedPatient);
     }
 
     @PatchMapping("/{email}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void updatePassword(@PathVariable String email, @RequestBody ChangePasswordCommand command) { //todo zastanowić się nad tym czy void w tej sytuacji jest ok
+    void updatePassword(@PathVariable String email, @RequestBody ChangePasswordCommand command) {
         patientService.updatePassword(email, command.password());
     }
 }

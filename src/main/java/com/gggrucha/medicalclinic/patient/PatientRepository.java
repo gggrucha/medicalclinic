@@ -23,18 +23,16 @@ public class PatientRepository {
         return Set.copyOf(patients);
     }
 
-    public Patient addPatient(Patient patient) { //todo logika dodawania
-        // zakładam, że wszystkimi edge case zajął się serwis
+    public Patient addPatient(Patient patient) {
         patients.add(patient);
         return patient;
     }
 
     public Patient deletePatientByEmail(String email) {
         Patient patient = findByEmail(email).orElseThrow(
-                () -> new NoPatientFoundException("There is no patient with email: "+email+" to delete!")
+                () -> new NoPatientFoundException("There is no patient with email: " + email + " to delete!")
         );
-        patients.remove(patient); //boolean wasDeleted =
-
+        patients.remove(patient);
         return patient;
     }
 
