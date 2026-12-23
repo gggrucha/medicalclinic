@@ -1,10 +1,9 @@
-package com.gggrucha.github.medicalclinic.patient;
+package com.gggrucha.medicalclinic.patient.dto;
 
 import java.time.LocalDate;
 
 public record PatientDTO(
         String email,
-        String password,
         String idCardNo,
         String firstName,
         String lastName,

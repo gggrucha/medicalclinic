@@ -1,3 +1,3 @@
-package com.gggrucha.github.medicalclinic.patient;
+package com.gggrucha.medicalclinic.patient.dto;
 
 public record ChangePasswordCommand(String password) { }
