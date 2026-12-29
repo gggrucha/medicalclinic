@@ -33,19 +33,19 @@ public class Patient {
     }
 
     public void updatePatient(UpdatePatientRequest updatedPatient) {
-        if (updatedPatient.idCardNo()!=null) {
+        if (updatedPatient.idCardNo() != null) {
             idCardNo = updatedPatient.idCardNo();
         }
-        if (updatedPatient.firstName()!=null) {
+        if (updatedPatient.firstName() != null) {
             firstName = updatedPatient.firstName();
         }
-        if (updatedPatient.lastName()!=null) {
+        if (updatedPatient.lastName() != null) {
             lastName = updatedPatient.lastName();
         }
-        if (updatedPatient.phoneNumber()!=null) {
+        if (updatedPatient.phoneNumber() != null) {
             phoneNumber = updatedPatient.phoneNumber();
         }
-        if (updatedPatient.birthday()!=null) {
+        if (updatedPatient.birthday() != null) {
             birthday = updatedPatient.birthday();
         }
     }

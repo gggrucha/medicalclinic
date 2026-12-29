@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 @Service
 public class PatientService {
     private final PatientRepository patientRepository;
+    private final PatientMapper patientMapper;
 
     public PatientDTO findByEmail(String email) {
         return patientRepository.findByEmail(email)
@@ -35,7 +36,7 @@ public class PatientService {
         if (!patientRequest.dataIsOk()) {
             throw new PatientContainsWrongDataException("Patient with email " + patientRequest.email() + " contains wrong data");
         }
-        Patient patient = PatientMapper.toPatient(patientRequest);
+        Patient patient = patientMapper.toPatient(patientRequest);
         return patientRepository.addPatient(patient).toDto();
     }
 
@@ -47,7 +48,7 @@ public class PatientService {
     public PatientDTO updatePatient(String email, UpdatePatientRequest updatedPatient) throws NoPatientFoundException {
         Patient patient = patientRepository.findByEmail(email).orElseThrow(() -> new NoPatientFoundException("There is no patient to update with email: " + email));
         patient.updatePatient(updatedPatient);
-        return PatientMapper.toPatientDTO(patient);
+        return patientMapper.toPatientDTO(patient);
     }
 
     public void updatePassword(String email, String password) {
